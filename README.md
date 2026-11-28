@@ -19,10 +19,10 @@ GitHub no permite archivos de más de 100 MB dentro del repositorio, por eso el 
 
 1. En el repositorio: **Releases → Draft a new release**.
 2. Tag: `v1.0.0` · Título: `Versión 1.0.0`.
-3. Arrastra el APK y **renómbralo exactamente** `alabanza-y-adoracion.apk`.
+3. Arrastra el APK y **renómbralo exactamente** `alabanza_adoracion.apk`.
 4. **Publish release**.
 
-Los botones usan `releases/latest/download/alabanza-y-adoracion.apk`, así que siempre
+Los botones usan `releases/latest/download/alabanza_adoracion.apk`, así que siempre
 descargan la versión más reciente. Para actualizar, crea un release nuevo con el mismo
 nombre de archivo; no hay que tocar la página.
 
