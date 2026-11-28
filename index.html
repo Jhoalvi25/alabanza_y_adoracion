@@ -1,0 +1,1297 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>El poder de la alabanza y adoración · App para Android</title>
+    <meta
+      name="description"
+      content="App gratuita para aprender a alabar y adorar a Dios: 10 lecciones bíblicas, juegos para niños, jóvenes y adultos, y 60 canciones de alabanza."
+    />
+    <meta name="theme-color" content="#014C6E" />
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+
+    <!-- Vista previa al compartir por WhatsApp/Facebook (og:image debe ser una URL completa) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="El poder de la alabanza y adoración" />
+    <meta
+      property="og:description"
+      content="Descarga la app: lecciones bíblicas, juegos y música para toda la familia."
+    />
+    <meta
+      property="og:image"
+      content="https://jhoalvi25.github.io/alabanza_y_adoracion/assets/logo.png"
+    />
+
+    <style>
+      :root {
+        --navy: #014c6e;
+        --ink: #0a2a3a;
+        --teal: #0e7c9a;
+        --aqua: #128fa8;
+        --seafoam: #41bfc6;
+        --mist: #dbf7ef;
+        --cloud: #f1fbfa;
+        --muted: #3e6475;
+        --white: #ffffff;
+        --radius: 20px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Helvetica Neue",
+          Arial,
+          sans-serif;
+        color: var(--ink);
+        background: var(--cloud);
+        line-height: 1.6;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: var(--teal);
+      }
+      .wrap {
+        width: min(1080px, 100% - 40px);
+        margin-inline: auto;
+      }
+
+      /* ---------- Encabezado ---------- */
+      .hero {
+        /* Fondo oscuro para que el texto blanco tenga buen contraste */
+        background: radial-gradient(
+          circle at 50% 0%,
+          var(--aqua) 0%,
+          var(--teal) 40%,
+          var(--navy) 100%
+        );
+        color: var(--white);
+        text-align: center;
+        padding: 56px 0 72px;
+        overflow: hidden;
+      }
+      .hero-logo {
+        width: 168px;
+        margin: 0 auto 20px;
+        border-radius: 36px;
+        box-shadow: 0 18px 40px rgba(1, 76, 110, 0.35);
+        animation: breathe 4s ease-in-out infinite;
+      }
+      .hero h1 {
+        margin: 0 0 10px;
+        font-size: clamp(1.9rem, 5vw, 3rem);
+        line-height: 1.15;
+        text-shadow: 0 2px 12px rgba(1, 76, 110, 0.35);
+      }
+      .hero p.lead {
+        margin: 0 auto 28px;
+        max-width: 560px;
+        font-size: clamp(1.05rem, 2.6vw, 1.25rem);
+        opacity: 0.96;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 56px;
+        padding: 14px 28px;
+        border-radius: 999px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+      .btn:active {
+        transform: scale(0.97);
+      }
+      .btn-primary {
+        background: var(--white);
+        color: var(--navy);
+        box-shadow: 0 10px 24px rgba(1, 76, 110, 0.35);
+      }
+      .btn-primary:hover {
+        box-shadow: 0 14px 30px rgba(1, 76, 110, 0.45);
+      }
+      .btn-dark {
+        background: var(--navy);
+        color: var(--white);
+      }
+      .btn svg {
+        width: 24px;
+        height: 24px;
+        flex: none;
+      }
+      .note {
+        margin-top: 14px;
+        font-size: 0.95rem;
+        opacity: 0.92;
+      }
+      :focus-visible {
+        outline: 3px solid var(--navy);
+        outline-offset: 3px;
+      }
+      .hero :focus-visible {
+        outline-color: var(--white);
+      }
+
+      /* ---------- Secciones ---------- */
+      section {
+        padding: 64px 0;
+      }
+      h2 {
+        margin: 0 0 8px;
+        font-size: clamp(1.5rem, 3.6vw, 2.1rem);
+        color: var(--navy);
+        text-align: center;
+      }
+      .subtitle {
+        text-align: center;
+        color: var(--muted);
+        margin: 0 auto 36px;
+        max-width: 620px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: -44px;
+        /* Por encima de la portada (que crea su propia capa) */
+        position: relative;
+        z-index: 2;
+      }
+      .stat {
+        background: var(--white);
+        border-radius: var(--radius);
+        padding: 20px 12px;
+        text-align: center;
+        box-shadow: 0 8px 24px rgba(1, 76, 110, 0.12);
+      }
+      .stat strong {
+        display: block;
+        font-size: clamp(1.8rem, 5vw, 2.4rem);
+        color: var(--teal);
+        line-height: 1.1;
+      }
+      .stat span {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+      }
+      .card {
+        background: var(--white);
+        border: 1px solid var(--mist);
+        border-radius: var(--radius);
+        padding: 24px;
+        box-shadow: 0 4px 14px rgba(1, 76, 110, 0.06);
+      }
+      .card h3 {
+        margin: 12px 0 6px;
+        font-size: 1.15rem;
+        color: var(--navy);
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+      }
+      .icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        background: var(--mist);
+        color: var(--teal);
+      }
+      .icon svg {
+        width: 28px;
+        height: 28px;
+      }
+
+      .ages {
+        background: var(--white);
+      }
+      .age-card {
+        text-align: center;
+      }
+      .age-card .icon {
+        margin-inline: auto;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+        margin-top: 26px;
+      }
+      .tag {
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: var(--mist);
+        color: var(--navy);
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      /* ---------- Instalación ---------- */
+      .steps {
+        counter-reset: step;
+        display: grid;
+        gap: 14px;
+        max-width: 720px;
+        margin-inline: auto;
+        padding: 0;
+        list-style: none;
+      }
+      .steps li {
+        counter-increment: step;
+        position: relative;
+        background: var(--white);
+        border-radius: var(--radius);
+        padding: 18px 20px 18px 74px;
+        box-shadow: 0 4px 14px rgba(1, 76, 110, 0.06);
+      }
+      .steps li::before {
+        content: counter(step);
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--teal);
+        color: var(--white);
+        font-weight: 800;
+      }
+      .steps strong {
+        color: var(--navy);
+      }
+      .center {
+        text-align: center;
+        margin-top: 30px;
+      }
+
+      /* ---------- Preguntas ---------- */
+      details {
+        background: var(--white);
+        border-radius: 16px;
+        padding: 16px 20px;
+        max-width: 720px;
+        margin: 0 auto 12px;
+        box-shadow: 0 4px 14px rgba(1, 76, 110, 0.06);
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 700;
+        color: var(--navy);
+      }
+      details p {
+        margin: 10px 0 0;
+        color: var(--muted);
+      }
+
+      footer {
+        background: var(--navy);
+        color: var(--mist);
+        text-align: center;
+        padding: 36px 0;
+        font-size: 0.95rem;
+      }
+      footer p {
+        margin: 4px 0;
+      }
+
+      /* =================== ANIMACIONES =================== */
+
+      /* Barra de avance al hacer scroll */
+      .scroll-progress {
+        position: fixed;
+        inset: 0 0 auto 0;
+        height: 4px;
+        z-index: 50;
+        transform-origin: 0 50%;
+        transform: scaleX(0);
+        background: linear-gradient(
+          90deg,
+          var(--seafoam),
+          var(--white),
+          var(--seafoam)
+        );
+      }
+
+      /* Portada: luces que flotan, notas musicales y ola inferior */
+      .hero {
+        position: relative;
+        isolation: isolate;
+      }
+      .orbs,
+      .notes {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        overflow: hidden;
+      }
+      .orbs span {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(219, 247, 239, 0.55),
+          rgba(65, 191, 198, 0)
+        );
+        filter: blur(2px);
+        animation: float 14s ease-in-out infinite;
+      }
+      .orbs span:nth-child(1) {
+        width: 320px;
+        height: 320px;
+        top: -80px;
+        left: -60px;
+      }
+      .orbs span:nth-child(2) {
+        width: 220px;
+        height: 220px;
+        top: 30%;
+        right: -40px;
+        animation-duration: 11s;
+        animation-delay: -3s;
+      }
+      .orbs span:nth-child(3) {
+        width: 160px;
+        height: 160px;
+        bottom: 10%;
+        left: 18%;
+        animation-duration: 17s;
+        animation-delay: -6s;
+      }
+      .orbs span:nth-child(4) {
+        width: 260px;
+        height: 260px;
+        top: -60px;
+        right: 22%;
+        animation-duration: 19s;
+        animation-delay: -9s;
+        opacity: 0.6;
+      }
+
+      .notes span {
+        position: absolute;
+        bottom: -40px;
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 28px;
+        animation: rise 12s linear infinite;
+      }
+      .notes span:nth-child(1) {
+        left: 8%;
+        animation-delay: 0s;
+      }
+      .notes span:nth-child(2) {
+        left: 22%;
+        animation-delay: -4s;
+        font-size: 20px;
+      }
+      .notes span:nth-child(3) {
+        left: 78%;
+        animation-delay: -2s;
+      }
+      .notes span:nth-child(4) {
+        left: 90%;
+        animation-delay: -7s;
+        font-size: 22px;
+      }
+      .notes span:nth-child(5) {
+        left: 64%;
+        animation-delay: -9s;
+        font-size: 18px;
+      }
+
+      .wave {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        width: 100%;
+        height: 70px;
+        z-index: -1;
+        color: var(--cloud);
+      }
+      .wave path {
+        animation: wave 9s ease-in-out infinite alternate;
+      }
+
+      /* Halo detrás del logo */
+      .logo-wrap {
+        position: relative;
+        width: 168px;
+        margin: 0 auto 20px;
+      }
+      .logo-wrap::before {
+        content: "";
+        position: absolute;
+        inset: -18px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.45),
+          rgba(255, 255, 255, 0) 70%
+        );
+        animation: glow 4s ease-in-out infinite;
+        z-index: -1;
+      }
+      .logo-wrap .hero-logo {
+        margin: 0;
+      }
+
+      /* Entrada escalonada del texto de la portada */
+      .hero .enter {
+        opacity: 0;
+        animation: fadeUp 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+      }
+      .hero .enter:nth-child(1) {
+        animation-delay: 0.05s;
+      }
+      .hero .enter:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .hero .enter:nth-child(3) {
+        animation-delay: 0.35s;
+      }
+      .hero .enter:nth-child(4) {
+        animation-delay: 0.5s;
+      }
+      .hero .enter:nth-child(5) {
+        animation-delay: 0.65s;
+      }
+      /* El botón principal entra y después queda latiendo */
+      .hero .btn-primary.enter {
+        animation:
+          fadeUp 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s forwards,
+          pulseRing 2.6s ease-out 1.6s infinite;
+      }
+
+      /* Botones: brillo que cruza, anillo que late y flecha que rebota */
+      .btn {
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+          box-shadow 0.25s ease,
+          background-color 0.25s ease;
+      }
+      .btn::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -60%;
+        width: 40%;
+        height: 100%;
+        background: linear-gradient(
+          110deg,
+          transparent,
+          rgba(255, 255, 255, 0.65),
+          transparent
+        );
+        transform: skewX(-20deg);
+        animation: shine 3.6s ease-in-out infinite;
+      }
+      .btn-dark::after {
+        background: linear-gradient(
+          110deg,
+          transparent,
+          rgba(255, 255, 255, 0.35),
+          transparent
+        );
+      }
+      .btn:hover {
+        transform: translateY(-3px) scale(1.03);
+      }
+      .btn:hover svg {
+        animation: bounceDown 0.7s ease-in-out infinite;
+      }
+      .btn-dark:hover {
+        background: var(--teal);
+        box-shadow: 0 14px 30px rgba(1, 76, 110, 0.35);
+      }
+      .btn-primary {
+        animation: pulseRing 2.6s ease-out infinite;
+      }
+
+      /* Tarjetas: se elevan, el ícono gira y aparece un borde de color */
+      .card {
+        position: relative;
+        transition:
+          transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+          box-shadow 0.35s ease,
+          border-color 0.35s ease;
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 2px;
+        background: linear-gradient(
+          135deg,
+          var(--seafoam),
+          var(--teal),
+          var(--navy)
+        );
+        -webkit-mask:
+          linear-gradient(#000 0 0) content-box,
+          linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        pointer-events: none;
+      }
+      .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 22px 40px rgba(1, 76, 110, 0.16);
+        border-color: transparent;
+      }
+      .card:hover::before {
+        opacity: 1;
+      }
+      .icon {
+        transition:
+          transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1),
+          background-color 0.3s ease,
+          color 0.3s ease;
+      }
+      .card:hover .icon {
+        transform: rotate(-8deg) scale(1.15);
+        background: var(--teal);
+        color: var(--white);
+      }
+
+      .stat {
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .stat:hover {
+        transform: translateY(-5px) scale(1.03);
+        box-shadow: 0 16px 32px rgba(1, 76, 110, 0.2);
+      }
+
+      .tag {
+        transition:
+          transform 0.25s ease,
+          background-color 0.25s ease,
+          color 0.25s ease;
+        cursor: default;
+      }
+      .tag:hover {
+        transform: translateY(-3px) rotate(-2deg);
+        background: var(--teal);
+        color: var(--white);
+      }
+
+      .steps li {
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .steps li::before {
+        transition:
+          transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1),
+          background-color 0.3s ease;
+      }
+      .steps li:hover {
+        transform: translateX(8px);
+        box-shadow: 0 10px 24px rgba(1, 76, 110, 0.12);
+      }
+      .steps li:hover::before {
+        transform: translateY(-50%) scale(1.15) rotate(360deg);
+        background: var(--navy);
+      }
+
+      /* Preguntas: flecha que gira y respuesta que se despliega */
+      details {
+        transition: box-shadow 0.3s ease;
+      }
+      details:hover {
+        box-shadow: 0 10px 24px rgba(1, 76, 110, 0.12);
+      }
+      summary {
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary::after {
+        content: "";
+        width: 10px;
+        height: 10px;
+        flex: none;
+        border-right: 3px solid var(--teal);
+        border-bottom: 3px solid var(--teal);
+        transform: rotate(45deg);
+        transition: transform 0.3s ease;
+      }
+      details[open] summary::after {
+        transform: rotate(-135deg);
+      }
+      details[open] p {
+        animation: fadeUp 0.35s ease both;
+      }
+
+      /* Aparición al hacer scroll (solo si hay JavaScript) */
+      /* Usa translate/scale (no transform) para no pisar los efectos hover */
+      .js .reveal {
+        opacity: 0;
+        translate: 0 28px;
+        scale: 0.98;
+        transition-property:
+          opacity, translate, scale, transform, box-shadow, border-color,
+          background-color, color;
+        transition-duration:
+          0.7s, 0.7s, 0.7s, 0.35s, 0.35s, 0.35s, 0.25s, 0.25s;
+        transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+        transition-delay:
+          var(--d, 0s), var(--d, 0s), var(--d, 0s), 0s, 0s, 0s, 0s, 0s;
+      }
+      .js .reveal.visible {
+        opacity: 1;
+        translate: none;
+        scale: none;
+      }
+
+      /* Botón flotante de descarga (aparece al bajar) */
+      .fab {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 40;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--navy);
+        color: var(--white);
+        box-shadow: 0 12px 28px rgba(1, 76, 110, 0.4);
+        transform: translateY(120px) scale(0.6);
+        opacity: 0;
+        transition:
+          transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1),
+          opacity 0.3s ease,
+          background-color 0.25s ease;
+      }
+      .fab.show {
+        transform: none;
+        opacity: 1;
+      }
+      .fab:hover {
+        background: var(--teal);
+        transform: scale(1.1);
+      }
+      .fab svg {
+        width: 28px;
+        height: 28px;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          translate: 0 22px;
+        }
+        to {
+          opacity: 1;
+          translate: none;
+        }
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translate(0, 0) scale(1);
+        }
+        33% {
+          transform: translate(30px, -20px) scale(1.08);
+        }
+        66% {
+          transform: translate(-20px, 18px) scale(0.95);
+        }
+      }
+      @keyframes rise {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 0.8;
+        }
+        100% {
+          transform: translateY(-110vh) rotate(25deg);
+          opacity: 0;
+        }
+      }
+      @keyframes wave {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-40px);
+        }
+      }
+      @keyframes glow {
+        0%,
+        100% {
+          opacity: 0.6;
+          transform: scale(0.95);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.08);
+        }
+      }
+      @keyframes shine {
+        0%,
+        60% {
+          left: -60%;
+        }
+        100% {
+          left: 130%;
+        }
+      }
+      @keyframes bounceDown {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(4px);
+        }
+      }
+      @keyframes pulseRing {
+        0% {
+          box-shadow:
+            0 10px 24px rgba(1, 76, 110, 0.35),
+            0 0 0 0 rgba(255, 255, 255, 0.55);
+        }
+        70% {
+          box-shadow:
+            0 10px 24px rgba(1, 76, 110, 0.35),
+            0 0 0 18px rgba(255, 255, 255, 0);
+        }
+        100% {
+          box-shadow:
+            0 10px 24px rgba(1, 76, 110, 0.35),
+            0 0 0 0 rgba(255, 255, 255, 0);
+        }
+      }
+
+      @keyframes breathe {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.04);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        /* Sin movimiento: todo visible y quieto, solo cambios de color */
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition-duration: 0.01ms !important;
+        }
+        .hero .enter,
+        .js .reveal {
+          opacity: 1;
+          translate: none;
+          scale: none;
+        }
+        .notes,
+        .btn::after {
+          display: none;
+        }
+      }
+      @media (max-width: 520px) {
+        .stats {
+          grid-template-columns: 1fr;
+          margin-top: -36px;
+        }
+        section {
+          padding: 48px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+    Repo: github.com/Jhoalvi25/alabanza_y_adoracion
+    El APK se sube en GitHub Releases con el nombre exacto: alabanza-y-adoracion.apk
+  -->
+
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <header class="hero">
+      <div class="orbs" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="notes" aria-hidden="true">
+        <span>♪</span><span>♫</span><span>♪</span><span>♬</span><span>♫</span>
+      </div>
+      <svg
+        class="wave"
+        viewBox="0 0 1440 70"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          fill="currentColor"
+          d="M-40 40 C 200 0, 400 70, 720 36 S 1240 0, 1480 40 L 1480 70 L -40 70 Z"
+        />
+      </svg>
+      <div class="wrap">
+        <div class="logo-wrap enter">
+          <img
+            class="hero-logo"
+            src="assets/logo.png"
+            width="168"
+            height="168"
+            alt="Logo de la app: una cruz, una persona alabando y una Biblia abierta"
+          />
+        </div>
+        <h1 class="enter">El poder de la alabanza y adoración</h1>
+        <p class="lead enter">
+          Aprende a alabar y adorar a Dios con lecciones bíblicas, juegos
+          divertidos y música. Para niños, jóvenes y adultos.
+        </p>
+        <a
+          id="hero-download"
+          class="btn btn-primary enter"
+          href="https://github.com/Jhoalvi25/alabanza_y_adoracion/releases/latest/download/alabanza-y-adoracion.apk"
+          download
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5z"
+            />
+          </svg>
+          Descargar para Android
+        </a>
+        <p class="note enter">
+          Gratis · Sin crear cuenta ·
+          <a href="#instalar" style="color: inherit">¿Cómo se instala?</a>
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <div class="stats" role="list">
+          <div class="stat" role="listitem">
+            <strong>10</strong><span>lecciones bíblicas</span>
+          </div>
+          <div class="stat" role="listitem">
+            <strong>31</strong><span>juegos didácticos</span>
+          </div>
+          <div class="stat" role="listitem">
+            <strong>60</strong><span>canciones</span>
+          </div>
+        </div>
+      </div>
+
+      <section aria-labelledby="que-tiene">
+        <div class="wrap">
+          <h2 id="que-tiene">¿Qué encontrarás?</h2>
+          <p class="subtitle">
+            Todo lo necesario para entender la diferencia entre alabar y adorar,
+            y practicarlo cada día.
+          </p>
+          <div class="grid">
+            <article class="card">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M21 5c-1.1-.35-2.3-.5-3.5-.5-1.95 0-4.05.4-5.5 1.5-1.45-1.1-3.55-1.5-5.5-1.5S2.45 4.9 1 6v14.65c0 .25.25.5.5.5.1 0 .15-.05.25-.05C3.1 20.45 5.05 20 6.5 20c1.95 0 4.05.4 5.5 1.5 1.35-.85 3.8-1.5 5.5-1.5 1.65 0 3.35.3 4.75 1.05.1.05.15.05.25.05.25 0 .5-.25.5-.5V6c-.6-.45-1.25-.75-2-1zm0 13.5c-1.1-.35-2.3-.5-3.5-.5-1.7 0-4.15.65-5.5 1.5V8c1.35-.85 3.8-1.5 5.5-1.5 1.2 0 2.4.15 3.5.5v11.5z"
+                  />
+                </svg>
+              </div>
+              <h3>Lecciones bíblicas</h3>
+              <p>
+                David, Pablo y Silas, Josafat, Jericó, María y más. Cada lección
+                tiene lectura, versículos y una pregunta para reflexionar.
+              </p>
+            </article>
+            <article class="card">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4c-1.1 0-2 .9-2 2v3.8h1.5c1.49 0 2.7 1.21 2.7 2.7S4.99 16.2 3.5 16.2H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7s2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"
+                  />
+                </svg>
+              </div>
+              <h3>Juegos para aprender</h3>
+              <p>
+                Preguntas, arrastrar, completar, ordenar, memoria, adivinanzas,
+                rompecabezas, crucigrama y memorizar versículos.
+              </p>
+            </article>
+            <article class="card">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z" />
+                </svg>
+              </div>
+              <h3>Música de alabanza</h3>
+              <p>
+                60 canciones organizadas por edad, de alabanza y de adoración,
+                para escuchar en YouTube.
+              </p>
+            </article>
+            <article class="card">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"
+                  />
+                </svg>
+              </div>
+              <h3>Progreso y logros</h3>
+              <p>
+                Gana puntos, desbloquea medallas y mira cuánto has avanzado.
+                ¡Motiva a seguir aprendiendo!
+              </p>
+            </article>
+            <article class="card">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"
+                  />
+                </svg>
+              </div>
+              <h3>Sin internet y sin cuenta</h3>
+              <p>
+                Las lecciones y los juegos funcionan sin conexión. No pide
+                registro y tu progreso se guarda en tu teléfono.
+              </p>
+            </article>
+            <article class="card">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"
+                  />
+                </svg>
+              </div>
+              <h3>Animada y con sonidos</h3>
+              <p>
+                Confeti al ganar, cartas que se voltean y sonidos suaves al
+                acertar. Se pueden apagar cuando quieras.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="ages" aria-labelledby="para-quien">
+        <div class="wrap">
+          <h2 id="para-quien">Para toda la familia</h2>
+          <p class="subtitle">
+            Al abrir la app eliges quién eres y el contenido se adapta a tu
+            edad.
+          </p>
+          <div class="grid">
+            <article class="card age-card">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <circle cx="12" cy="4" r="2" />
+                  <path
+                    d="M15.89 8.11C15.5 7.72 14.83 7 13.53 7h-2.54C8.24 6.99 6 4.75 6 2H4c0 3.16 2.11 5.84 5 6.71V22h2v-6h2v6h2V10.05L18.95 14l1.41-1.41-4.47-4.48z"
+                  />
+                </svg>
+              </div>
+              <h3>Niños</h3>
+              <p>
+                Diseño colorido, letras grandes y juegos sencillos: memoria con
+                dibujos, arrastrar tarjetas y rompecabezas fácil.
+              </p>
+            </article>
+            <article class="card age-card">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"
+                  />
+                </svg>
+              </div>
+              <h3>Jóvenes</h3>
+              <p>
+                Retos más completos: crucigrama, memorizar versículos por rondas
+                y canciones de su generación.
+              </p>
+            </article>
+            <article class="card age-card">
+              <div class="icon">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path
+                    d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"
+                  />
+                </svg>
+              </div>
+              <h3>Adultos</h3>
+              <p>
+                Estudio con versículos, reflexiones y un repertorio para alabar
+                en casa o con la familia.
+              </p>
+            </article>
+          </div>
+          <div class="tags" aria-label="Algunas lecciones">
+            <span class="tag">¿Qué es la alabanza?</span>
+            <span class="tag">¿Qué es la adoración?</span>
+            <span class="tag">David, un adorador</span>
+            <span class="tag">Pablo y Silas</span>
+            <span class="tag">Josafat</span>
+            <span class="tag">Las murallas de Jericó</span>
+            <span class="tag">María y el perfume</span>
+            <span class="tag">Una vida de adoración</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="instalar" aria-labelledby="como-instalar">
+        <div class="wrap">
+          <h2 id="como-instalar">¿Cómo se instala?</h2>
+          <p class="subtitle">
+            La app todavía no está en Play Store, así que se instala desde este
+            archivo. Es fácil:
+          </p>
+          <ol class="steps">
+            <li>
+              Toca <strong>“Descargar para Android”</strong> y espera a que
+              termine la descarga.
+            </li>
+            <li>
+              Abre el archivo <strong>alabanza-y-adoracion.apk</strong> desde la
+              notificación o la carpeta <em>Descargas</em>.
+            </li>
+            <li>
+              Si el teléfono pregunta, activa
+              <strong>“Permitir de esta fuente”</strong> (instalar apps
+              desconocidas). Es normal en apps que no vienen de Play Store.
+            </li>
+            <li>
+              Toca <strong>Instalar</strong> y luego <strong>Abrir</strong>.
+              ¡Listo!
+            </li>
+          </ol>
+          <div class="center">
+            <a
+              class="btn btn-dark"
+              href="https://github.com/Jhoalvi25/alabanza_y_adoracion/releases/latest/download/alabanza-y-adoracion.apk"
+              download
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5z"
+                />
+              </svg>
+              Descargar la app
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="preguntas" style="padding-top: 0">
+        <div class="wrap">
+          <h2 id="preguntas" style="margin-bottom: 28px">
+            Preguntas frecuentes
+          </h2>
+          <details>
+            <summary>¿Es gratis?</summary>
+            <p>Sí. La app es gratuita y no tiene anuncios.</p>
+          </details>
+          <details>
+            <summary>¿Funciona en iPhone?</summary>
+            <p>Por ahora solo está disponible para Android.</p>
+          </details>
+          <details>
+            <summary>¿Necesita internet?</summary>
+            <p>
+              Solo para escuchar las canciones en YouTube. Las lecciones y los
+              juegos funcionan sin conexión.
+            </p>
+          </details>
+          <details>
+            <summary>¿Qué datos guarda?</summary>
+            <p>
+              Solo tu nombre (si lo escribes), tu grupo de edad y tu progreso, y
+              se guardan únicamente en tu teléfono. No se envían a ningún
+              servidor.
+            </p>
+          </details>
+          <details>
+            <summary>¿Cómo la actualizo?</summary>
+            <p>
+              Cuando haya una versión nueva, descárgala de esta misma página e
+              instálala encima. Tu progreso se conserva.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p><strong>El poder de la alabanza y adoración</strong></p>
+        <p>Basada en “Pastoreados en su amor”, capítulo 3.</p>
+        <p>“Todo lo que respira alabe al Señor.” — Salmo 150:6</p>
+      </div>
+    </footer>
+
+    <!-- Botón flotante: toma el mismo enlace que el botón principal -->
+    <a
+      class="fab"
+      id="fab"
+      href="#instalar"
+      aria-label="Descargar la app"
+      tabindex="-1"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path
+          d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5z"
+        />
+      </svg>
+    </a>
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        var hasObserver = "IntersectionObserver" in window;
+
+        // 1) Aparición al hacer scroll, escalonada dentro de cada grupo
+        if (hasObserver && !reduceMotion) {
+          root.classList.add("js");
+          var groups = document.querySelectorAll(
+            ".stats, .grid, .steps, .tags, section .wrap",
+          );
+          groups.forEach(function (group) {
+            var items = group.querySelectorAll(
+              ":scope > .stat, :scope > .card, :scope > li, :scope > .tag, :scope > h2, :scope > .subtitle, :scope > details, :scope > .center",
+            );
+            items.forEach(function (el, i) {
+              el.classList.add("reveal");
+              el.style.setProperty("--d", Math.min(i * 0.08, 0.6) + "s");
+            });
+          });
+          var revealer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("visible");
+                  revealer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.15, rootMargin: "0px 0px -40px 0px" },
+          );
+          document.querySelectorAll(".reveal").forEach(function (el) {
+            revealer.observe(el);
+          });
+        }
+
+        // 2) Contadores: 0 → 10, 31, 60 cuando se ven
+        var counters = document.querySelectorAll(".stat strong");
+        function countUp(el) {
+          var target = parseInt(el.textContent, 10);
+          if (!target || reduceMotion) return;
+          var start = null;
+          var duration = 1400;
+          function step(now) {
+            if (start === null) start = now;
+            var p = Math.min((now - start) / duration, 1);
+            var eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(target * eased);
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }
+        if (hasObserver) {
+          var counterObs = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  countUp(entry.target);
+                  counterObs.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.6 },
+          );
+          counters.forEach(function (el) {
+            counterObs.observe(el);
+          });
+        }
+
+        // 3) Barra de avance de lectura
+        var bar = document.querySelector(".scroll-progress");
+        // 4) Botón flotante: aparece cuando el botón principal sale de la pantalla
+        var heroBtn = document.getElementById("hero-download");
+        var fab = document.getElementById("fab");
+        fab.href = heroBtn.href;
+        fab.setAttribute("download", "");
+
+        var ticking = false;
+        function onScroll() {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(function () {
+            var max = root.scrollHeight - window.innerHeight;
+            bar.style.transform =
+              "scaleX(" + (max > 0 ? window.scrollY / max : 0) + ")";
+            var show = heroBtn.getBoundingClientRect().bottom < 0;
+            fab.classList.toggle("show", show);
+            fab.tabIndex = show ? 0 : -1;
+            ticking = false;
+          });
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      })();
+    </script>
+  </body>
+</html>
